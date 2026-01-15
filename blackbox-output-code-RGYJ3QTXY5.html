@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Web Innovator - Collection de Parfums</title>
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f9f5f0;
+            color: #333;
+            line-height: 1.6;
+        }
+        header {
+            text-align: center;
+            padding: 40px 20px;
+            background-color: #e8d5b7;
+            color: #5a4a42;
+        }
+        header h1 {
+            margin: 0;
+            font-size: 2.5em;
+            font-weight: 300;
+        }
+        .products {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            padding: 40px 20px;
+            gap: 30px;
+        }
+        .product {
+            background-color: #fff;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            width: 250px;
+            text-align: center;
+            padding: 20px;
+            transition: transform 0.3s ease;
+        }
+        .product:hover {
+            transform: translateY(-5px);
+        }
+        .product img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 8px;
+            margin-bottom: 15px;
+        }
+        .product h2 {
+            font-size: 1.5em;
+            margin: 10px 0;
+            color: #5a4a42;
+        }
+        .product p {
+            font-size: 1em;
+            margin: 10px 0;
+            color: #666;
+        }
+        .price {
+            font-size: 1.2em;
+            font-weight: bold;
+            color: #d4af37;
+            margin: 10px 0;
+        }
+        .button {
+            display: inline-block;
+            background-color: #d4af37;
+            color: #fff;
+            padding: 10px 20px;
+            text-decoration: none;
+            border-radius: 5px;
+            font-weight: bold;
+            transition: background-color 0.3s ease;
+            cursor: pointer;
+            border: none;
+        }
+        .button:hover {
+            background-color: #b8860b;
+        }
+        .cart {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background-color: #fff;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            width: 300px;
+            padding: 20px;
+            display: none;
+        }
+        .cart h3 {
+            margin-top: 0;
+        }
+        .cart-item {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 10px;
+        }
+        .cart-item input {
+            width: 50px;
+        }
+        .total {
+            font-weight: bold;
+            margin-top: 10px;
+        }
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            overflow: auto;
+            background-color: rgba(0, 0, 0, 0.4);
+        }
+        .modal-content {
+            background-color: #fefefe;
+            margin: 15% auto;
+            padding: 20px;
+            border: 1px solid #888;
+            width: 80%;
+            max-width: 500px;
+            border-radius: 10px;
+        }
+        .modal-content input, .modal-content textarea {
+            width: 100%;
+            padding: 10px;
+            margin: 10px 0;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+        footer {
+            text-align: center;
+            padding: 20px;
+            background-color: #e8d5b7;
+            color: #5a4a42;
+            font-size: 0.9em;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Web Innovator</h1>
+    </header>
+    
+    <section class="products">
+        <div class="product">
+            <img src="https://images.unsplash.com/photo-1588405748880-12d1d2a59db9?w=300&h=300&fit=crop" alt="Image de Parfum 1">
+            <h2>Parfum 1</h2>
+            <p>Un parfum rafraîchissant et luxueux, idéal pour les occasions spéciales.</p>
+            <div class="price">150 AED</div>
+            <button class="button add-to-cart" data-name="Parfum 1" data-price="150">Ajouter au panier</button>
+        </div>
+        
+        <div class="product">
+            <img src="https://images.unsplash.com/photo-1592945403244-b3fbafd7f539?w=300&h=300&fit=crop" alt="Image de Parfum 2">
+            <h2>Parfum 2</h2>
+            <p>Un mélange subtil de notes florales et boisées pour une élégance intemporelle.</p>
+            <div class="price">180 AED</div>
+            <button class="button add-to-cart" data-name="Parfum 2" data-price="180">Ajouter au panier</button>
+        </div>
+        
+        <div class="product">
+            <img src="https://images.unsplash.com/photo-1615634260167-c8cdede054de?w=300&h=300&fit=crop" alt="Image de Parfum 3">
+            <h2>Parfum 3</h2>
+            <p>Un parfum énergisant avec des accents citriques, parfait pour la journée.</p>
+            <div class="price">120 AED</div>
+            <button class="button add-to-cart" data-name="Parfum 3" data-price="120">Ajouter au panier</button>
+        </div>
+        
+        <div class="product">
+            <img src="https://images.unsplash.com/photo-1588405748880-12d1d2a59db9?w=300&h=300&fit=crop" alt="Image de Parfum 4">
+            <h2>Parfum 4</h2>
+            <p>Un parfum sensuel et mystérieux, enveloppé de vanille et de musc.</p>
+            <div class="price">200 AED</div>
+            <button class="button add-to-cart" data-name="Parfum 4" data-price="200">Ajouter au panier</button>
+        </div>
+        
+        <div class="product">
+            <img src="https://images.unsplash.com/photo-1592945403244-b3fbafd7f539?w=300&h=300&fit=crop" alt="Image de Parfum 5">
+            <h2>Parfum 5</h2>
+            <p>Un parfum frais et aquatique, inspiré par l'océan pour une sensation de liberté.</p>
+            <div class="price">160 AED</div>
+            <button class="button add-to-cart" data-name="Parfum 5" data-price="160">Ajouter au panier</button>
+        </div>
+    </section>
+    
+    <div class="cart" id="cart">
+        <h3>Panier d'achat</h3>
+        <div id="cart-items"></div>
+        <div class="total">Total: <span id="total-price">0</span> AED</div>
+        <button class="button" id="confirm-order">Confirmer la commande</button>
+    </div>
+    
+    <div class="modal" id="order-modal">
+        <div class="modal-content">
+            <h3>Détails de la commande</h3>
+            <input type="text" id="full-name" placeholder="Nom complet" required>
+            <input type="tel" id="phone" placeholder="Numéro de téléphone" required>
+            <input type="text" id="address" placeholder="Adresse de livraison" required>
+            <textarea id="comments" placeholder="Commentaires ou demandes"></textarea>
+            <button class="button" id="validate-order">Valider la commande</button>
+            <button class="button" onclick="closeModal()">Annuler</button>
+        </div>
+    </div>
+    
+    <footer>
+        <p>&copy; 2023 Web Innovator. Page de démonstration uniquement.</p>
+    </footer>
+    
+    <script>
+        let cart = {};
+        
+        document.querySelectorAll('.add-to-cart').forEach(button => {
+            button.addEventListener('click', () => {
+                const name = button.getAttribute('data-name');
+                const price = parseInt(button.getAttribute('data-price'));
+                if (!cart[name]) {
+                    cart[name] = { quantity: 0, price };
+                }
+                cart[name].quantity++;
+                updateCart();
+                document.getElementById('cart').style.display = 'block';
+            });
+        });
+        
+        function updateCart() {
+            const cartItems = document.getElementById('cart-items');
+            cartItems.innerHTML = '';
+            let total = 0;
+            for (const [name, item] of Object.entries(cart)) {
+                total += item.quantity * item.price;
+                const itemDiv = document.createElement('div');
+                itemDiv.className = 'cart-item';
+                itemDiv.innerHTML = `
+                    <span>${name}</span>
+                    <input type="number" value="${item.quantity}" min="1" onchange="updateQuantity('${name}', this.value)">
+                    <span>${item.quantity * item.price} AED</span>
+                    <button onclick="removeItem('${name}')">Supprimer</button>
+                `;
+                cartItems.appendChild(itemDiv);
+            }
+            document.getElementById('total-price').textContent = total;
+        }
+        
+        function updateQuantity(name, quantity) {
+            cart[name].quantity = parseInt(quantity);
+            updateCart();
+        }
+        
+        function removeItem(name) {
+            delete cart[name];
+            updateCart();
+            if (Object.keys(cart).length === 0) {
+                document.getElementById('cart').style.display = 'none';
+            }
+        }
+        
+        document.getElementById('confirm-order').addEventListener('click', () => {
+            document.getElementById('order-modal').style.display = 'block';
+        });
+        
+        document.getElementById('validate-order').addEventListener('click', () => {
+            const name = document.getElementById('full-name').value;
+            const phone = document.getElementById('phone').value;
+            const address = document.getElementById('address').value;
+            const comments = document.getElementById('comments').value;
+            
+            if (!name || !phone || !address) {
+                alert('Veuillez remplir tous les champs obligatoires.');
+                return;
+            }
+            
+            let message = `Nouvelle commande:\n\nProduits:\n`;
+            for (const [itemName, item] of Object.entries(cart)) {
+                message += `${itemName} - Quantité: ${item.quantity} - Prix: ${item.quantity * item.price} AED\n`;
+            }
+            message += `\nTotal: ${document.getElementById('total-price').textContent} AED\n\nCoordonnées:\nNom: ${name}\nTéléphone: ${phone}\nAdresse: ${address}\nCommentaires: ${comments}`;
+            
+            const whatsappUrl = `https://wa.me/1234567890?text=${encodeURIComponent(message)}`;
+            window.open(whatsappUrl, '_blank');
+            
+            // Reset cart and close modal
+            cart = {};
+            updateCart();
+            document.getElementById('cart').style.display = 'none';
+            document.getElementById('order-modal').style.display = 'none';
+            document.getElementById('full-name').value = '';
+            document.getElementById('phone').value = '';
+            document.getElementById('address').value = '';
+            document.getElementById('comments').value = '';
+        });
+        
+        function closeModal() {
+            document.getElementById('order-modal').style.display = 'none';
+        }
+    </script>
+</body>
+</html>
